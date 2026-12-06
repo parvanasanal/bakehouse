@@ -1,0 +1,180 @@
+{% load static %}
+{% load socialaccount %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BAKEHOUSE Management - Login</title>
+
+    <link rel="stylesheet" href="{% static 'bakery/login.css' %}?v=10">
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- LEFT SIDE -->
+     <div class="left-section">
+        <!--<div class="brand">
+            <div class="chef-icon">♨</div>
+
+            <h1>BAKEHOUSE</h1>
+            <h2>— Management —</h2>
+        </div>
+
+        <div class="bakery-caption">
+            <p>Freshly Baked, Beautifully Managed</p>
+        </div>-->
+
+    </div>
+
+
+    <!-- RIGHT SIDE LOGIN -->
+    <div class="right-section">
+
+        <div class="login-card">
+
+            <h1>Welcome Back!</h1>
+
+            <p class="subtitle">
+                Login to your HouseBake Management account
+            </p>
+
+
+            <!-- ROLE SELECTION -->
+            <form method="POST" action="">
+                {% csrf_token %}
+
+                <div class="role-buttons">
+
+                    <button type="button"
+                            class="role-btn active"
+                            onclick="selectRole('manager', this)">
+                        ♙ &nbsp; Manager
+                    </button>
+
+                    <button type="button"
+                            class="role-btn"
+                            onclick="selectRole('bakery', this)">
+                        🏪 &nbsp; Bakery
+                    </button>
+
+                </div>
+
+                <input type="hidden"
+                       name="role"
+                       id="selectedRole"
+                       value="manager">
+
+
+                <!-- USERNAME -->
+                <div class="input-box">
+                    <span class="input-icon">♙</span>
+
+                    <input type="text"
+                           name="username"
+                           placeholder="Username"
+                           required>
+                </div>
+
+
+                <!-- PASSWORD -->
+                <div class="input-box">
+
+                    <span class="input-icon">♙</span>
+
+                    <input type="password"
+                           name="password"
+                           id="password"
+                           placeholder="Password"
+                           required>
+
+                    <span class="eye-icon"
+                          onclick="togglePassword()">◉</span>
+
+                </div>
+
+
+                <!-- REMEMBER AND FORGOT -->
+                <div class="options">
+
+                    <label>
+                        <input type="checkbox" name="remember">
+                        Remember Me
+                    </label>
+
+                    <a href="#">Forgot Password?</a>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+                <button type="submit" class="login-btn">
+                   <div class="login">
+                login
+                   </div>
+                </button>   
+            </form>
+                   <hr>
+            <!-- GOOGLE BUTTON -->
+             <a href="/accounts/google/login/" class="google-btn" > 
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="G"style="width:35px; height:35px;">Continue with Google
+             </a>
+           
+
+
+            <!-- OR -->
+            <div class="or-section">
+                <span></span>
+                <p>or</p>
+                <span></span>
+            </div>
+
+
+
+            <!-- SIGN UP -->
+           <div class="signup">
+                Don't have an account?
+                <a href="{% url 'signup' %}">Sign Up</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    // SELECT MANAGER OR BAKERY
+    function selectRole(role, button) {
+
+        document.getElementById("selectedRole").value = role;
+
+        document.querySelectorAll(".role-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+    }
+
+
+    // SHOW AND HIDE PASSWORD
+    function togglePassword() {
+
+        const password = document.getElementById("password");
+
+        if (password.type === "password") {
+            password.type = "text";
+        } else {
+            password.type = "password";
+        }
+    }
+
+</script>
+
+</body>
+</html>
