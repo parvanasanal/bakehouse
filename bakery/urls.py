@@ -9,4 +9,6 @@ urlpatterns = [
 
     # to store the loged users
     path('users/', views.all_users, name='users'),
+    path('manager_dashboard/', views.manager_dashboard, name='manager_dashboard'),
+    path('bakery_dashboard/', views.bakery_dashboard, name='bakery_dashboard'),
 ]

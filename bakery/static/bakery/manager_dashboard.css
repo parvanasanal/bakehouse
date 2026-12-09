@@ -1,0 +1,534 @@
+
+/* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: rgb(255, 0, 0) !important;
+    color: #ffffff;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 263px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #713311, #4e210d);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.brand {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.chef-icon {
+    font-size: 65px;
+    color: white;
+}
+
+.brand h1 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-style: italic;
+    margin-top: 8px;
+}
+
+.brand p {
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+.sidebar-menu {
+    margin-top: 40px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 20px 25px;
+    margin: 8px;
+    color: white;
+    text-decoration: none;
+    font-size: 21px;
+    border-radius: 12px;
+}
+
+.menu-item span {
+    font-size: 30px;
+}
+
+.menu-item.active {
+    background: #ffdcac;
+    color: #57270f;
+    font-weight: bold;
+}
+
+.menu-item:hover {
+    background: #ffdcac;
+    color: #57270f;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.sidebar-bottom img {
+    width: 220px;
+    height: 260px;
+    object-fit: contain;
+}
+
+
+/* MAIN CONTENT */
+.main-content {
+    margin-left: 263px;
+    width: calc(100% - 263px);
+    min-width: 0;
+}
+
+/* TOP HEADER */
+.top-header {
+    height: 87px;
+    background: #fff5e9;
+    border-bottom: 1px solid #e9cbb0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.hamburger {
+    font-size: 35px;
+    color: #713311;
+}
+
+.header-left h1 {
+    font-size: 35px;
+    color: #713311;
+}
+
+.manager-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+}
+
+.profile-icon {
+    background: #713311;
+    color: white;
+    border-radius: 50%;
+    padding: 10px;
+}
+
+
+/* PAGE CONTENT */
+.page-content {
+    padding: 20px 29px;
+}
+
+
+/* SECTION HEADER */
+.section-header {
+    background: linear-gradient(90deg, #713311, #7e3a16);
+    color: white;
+    min-height: 73px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 15px 12px 25px;
+    margin-bottom: 14px;
+}
+
+.section-header h2 {
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.back-button {
+    color: white;
+    text-decoration: none;
+    border: 1px solid white;
+    border-radius: 16px;
+    padding: 10px 15px;
+    font-size: 17px;
+}
+
+.back-button span {
+    margin-right: 10px;
+}
+
+
+/* BAKERY CARDS */
+.bakery-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 23px;
+}
+
+.bakery-card {
+    min-width: 0;
+    min-height: 220px;
+    background: #fff8ef;
+    border: 2px solid #f0ddca;
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    gap: 17px;
+    align-items: center;
+}
+
+.bakery-card.selected {
+    border: 2px solid #713311;
+}
+
+.bakery-card img {
+    width: 43%;
+    height: 182px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.bakery-info {
+    min-width: 0;
+}
+
+.bakery-info h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+    white-space: nowrap;
+}
+
+.bakery-info p {
+    font-size: 18px;
+    line-height: 24px;
+}
+
+.bakery-info h2 {
+    font-size: 30px;
+    color: #713311;
+    margin: 8px 0 13px;
+}
+
+.view-button {
+    display: inline-block;
+    background: #ffe3c3;
+    border: 1px solid #ffd1a1;
+    border-radius: 11px;
+    padding: 9px 15px;
+    color: #54250f;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.view-button:hover {
+    background: #ffcf9b;
+}
+
+
+/* PAYMENTS SECTION */
+.payments-section {
+    background: #fffaf3;
+    border: 1px solid #f0d9c0;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.payments-header {
+    min-height: 56px;
+    background: linear-gradient(90deg, #713311, #7e3a16);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 12px 25px;
+}
+
+.payments-header h2 {
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+/* DATE FILTER */
+.date-filter {
+    min-height: 74px;
+    background: #ffead2;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 15px;
+    padding: 12px 15px;
+}
+
+.date-filter label {
+    font-size: 20px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.date-filter label span {
+    font-size: 28px;
+    margin-right: 12px;
+}
+
+.date-filter input {
+    width: 235px;
+    padding: 10px;
+    border: 1px solid #e8d4c0;
+    border-radius: 9px;
+    font-size: 19px;
+    color: #35190e;
+    background: #fffaf5;
+}
+
+.date-filter > span {
+    font-size: 19px;
+}
+
+.search-button {
+    background: #713311;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 11px;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-button:hover {
+    background: #4e210d;
+}
+
+
+/* SUMMARY CARDS */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding: 14px;
+}
+
+.summary-card {
+    min-height: 100px;
+    background: #ffead2;
+    border: 1px solid #ffd2a8;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 12px;
+}
+
+.summary-icon {
+    font-size: 48px;
+    color: #713311;
+}
+
+.summary-card p {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.summary-card h2 {
+    font-size: 30px;
+    color: #713311;
+}
+
+
+/* PAYMENT TABLE */
+.table-container {
+    padding: 0 14px 10px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #e8d3c0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+thead {
+    background: #713311;
+    color: white;
+}
+
+th {
+    padding: 12px;
+    font-size: 19px;
+    border-right: 1px solid #e8d3c0;
+}
+
+td {
+    padding: 10px 17px;
+    text-align: center;
+    font-size: 20px;
+    border-right: 1px solid #eadbce;
+    border-bottom: 1px solid #eadbce;
+    background: #fffaf6;
+}
+
+td:nth-child(3) {
+    text-align: left;
+}
+
+.view-action {
+    background: #713311;
+    color: white;
+    border: 1px solid #57230c;
+    padding: 8px 15px;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.view-action:hover {
+    background: #4e210d;
+}
+
+
+/* INFORMATION BOX */
+.information-box {
+    min-height: 63px;
+    background: #ffe8ca;
+    border: 1px solid #ffbf7e;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 30px;
+    margin-top: 10px;
+}
+
+.info-icon {
+    background: #713311;
+    color: white;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.information-box p {
+    font-size: 18px;
+}
+
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1200px) {
+
+    .bakery-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .bakery-card img {
+        width: 180px;
+    }
+
+    .date-filter {
+        flex-wrap: wrap;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 75px;
+    }
+
+    .brand h1,
+    .brand p,
+    .menu-item {
+        font-size: 0;
+    }
+
+    .menu-item {
+        justify-content: center;
+        padding: 15px 5px;
+    }
+
+    .menu-item span {
+        font-size: 25px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 75px;
+        width: calc(100% - 75px);
+    }
+
+    .header-left h1 {
+        font-size: 20px;
+    }
+
+    .top-header {
+        padding: 0 12px;
+    }
+
+    .page-content {
+        padding: 12px;
+    }
+
+    .section-header h2 {
+        font-size: 20px;
+    }
+
+    .bakery-card {
+        flex-wrap: wrap;
+    }
+
+    .bakery-card img {
+        width: 100%;
+    }
+
+    .date-filter input {
+        width: 100%;
+    }
+}

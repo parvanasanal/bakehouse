@@ -1,0 +1,374 @@
+{%load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bakehouse - Bakeries</title>
+
+    <link rel="stylesheet" href="{% static 'bakery/manager_dashboard.css' %}?v=2">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="chef-icon">♨</div>
+            <h1>Bakehouse</h1>
+            <p>Sweetness in Every Bite</p>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="#" class="menu-item">
+                <span>🏠</span>
+                Dashboard
+            </a>
+
+            <a href="#" class="menu-item active">
+                <span>🏪</span>
+                Bakeries
+            </a>
+
+            <a href="#" class="menu-item">
+                <span>🏷️</span>
+                Wholesale Rate<br>Update
+            </a>
+
+            <a href="#" class="menu-item">
+                <span>🎂</span>
+                Items
+            </a>
+
+            <a href="{% url 'logout' %}" class="menu-item">
+                <span>↪</span>
+                Logout
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <img src="{% static 'bakery/images/bread.png' %}"
+                 alt="Bread">
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+
+            <div class="header-left">
+                <span class="hamburger">☰</span>
+                <h1>Bakehouse Management Hub</h1>
+            </div>
+
+            <div class="manager-profile">
+                <span class="profile-icon">👤</span>
+                <span>Manager</span>
+                <span>⌄</span>
+            </div>
+
+        </header>
+
+
+        <div class="page-content">
+
+            <!-- BAKERIES HEADER -->
+            <div class="section-header">
+
+                <h2>
+                    <span>🏪</span>
+                    Bakeries
+                </h2>
+
+                <a href="#" class="back-button">
+                    <span>⬅</span>
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+
+            <!-- BAKERY CARDS -->
+            <section class="bakery-cards">
+
+                <!-- KC BAKERY -->
+                <div class="bakery-card selected">
+
+                    <img src="{% static 'bakery/images/kc-bakery.jpg' %}"
+                         alt="KC Bakery">
+
+                    <div class="bakery-info">
+                        <h3>KC Bakery</h3>
+
+                        <p>Total Given<br>(This Month)</p>
+
+                        <h2>₹ 85,000</h2>
+
+                        <a href="#payments" class="view-button"
+                           onclick="selectBakery('KC Bakery', 85000)">
+                            View Details →
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <!-- NEW BABY BAKERY -->
+                <div class="bakery-card">
+
+                    <img src="{% static 'bakery/images/new-baby.jpg' %}"
+                         alt="New Baby Bakery">
+
+                    <div class="bakery-info">
+                        <h3>New Baby Bakery</h3>
+
+                        <p>Total Given<br>(This Month)</p>
+
+                        <h2>₹ 72,500</h2>
+
+                        <a href="#payments" class="view-button"
+                           onclick="selectBakery('New Baby Bakery', 72500)">
+                            View Details →
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <!-- FRESH BAKE BAKERY -->
+                <div class="bakery-card">
+
+                    <img src="{% static 'bakery/images/fresh-bake.jpg' %}"
+                         alt="Fresh Bake Bakery">
+
+                    <div class="bakery-info">
+                        <h3>Fresh Bake Bakery</h3>
+
+                        <p>Total Given<br>(This Month)</p>
+
+                        <h2>₹ 60,000</h2>
+
+                        <a href="#payments" class="view-button"
+                           onclick="selectBakery('Fresh Bake Bakery', 60000)">
+                            View Details →
+                        </a>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MANAGER PAYMENTS SECTION -->
+            <section class="payments-section" id="payments">
+
+                <div class="payments-header">
+
+                    <h2>
+                        <span>🏪</span>
+                        <span id="bakeryTitle">
+                            KC Bakery - Manager Payments
+                        </span>
+                    </h2>
+
+                </div>
+
+
+                <!-- DATE FILTER -->
+                <div class="date-filter">
+
+                    <label>
+                        <span>▦</span>
+                        Select Date Range:
+                    </label>
+
+                    <input type="date" id="startDate"
+                           value="2025-04-01">
+
+                    <span>to</span>
+
+                    <input type="date" id="endDate"
+                           value="2025-04-30">
+
+                    <button class="search-button" onclick="searchPayments()">
+                        🔍 Search
+                    </button>
+
+                </div>
+
+
+                <!-- PAYMENT SUMMARY -->
+                <div class="summary-cards">
+
+                    <div class="summary-card">
+
+                        <div class="summary-icon">💰</div>
+
+                        <div>
+                            <p>Total Given</p>
+                            <h2 id="totalAmount">₹ 85,000</h2>
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-card">
+
+                        <div class="summary-icon">▦</div>
+
+                        <div>
+                            <p>Total Transactions</p>
+                            <h2 id="totalTransactions">3</h2>
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-card">
+
+                        <div class="summary-icon">📈</div>
+
+                        <div>
+                            <p>Average per Transaction</p>
+                            <h2 id="averageAmount">₹ 28,333</h2>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PAYMENT TABLE -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Amount (₹)</th>
+                                <th>Remarks</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="paymentTable">
+
+                            <tr>
+                                <td>25-04-2025</td>
+                                <td>₹ 30,000</td>
+                                <td>Monthly Settlement</td>
+                                <td>
+                                    <button class="view-action">
+                                        ◉ View
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>15-04-2025</td>
+                                <td>₹ 25,000</td>
+                                <td>Advance Payment</td>
+                                <td>
+                                    <button class="view-action">
+                                        ◉ View
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>05-04-2025</td>
+                                <td>₹ 30,000</td>
+                                <td>Sales Settlement</td>
+                                <td>
+                                    <button class="view-action">
+                                        ◉ View
+                                    </button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- INFORMATION MESSAGE -->
+            <div class="information-box">
+
+                <span class="info-icon">ℹ</span>
+
+                <p>
+                    Total amount shown is the sum given by the
+                    selected bakery to the manager.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+    function selectBakery(name, amount) {
+
+        document.getElementById("bakeryTitle").innerText =
+            name + " - Manager Payments";
+
+        document.getElementById("totalAmount").innerText =
+            "₹ " + amount.toLocaleString("en-IN");
+
+        document.getElementById("totalTransactions").innerText = "3";
+
+        document.getElementById("averageAmount").innerText =
+            "₹ " + Math.round(amount / 3).toLocaleString("en-IN");
+
+        document.querySelectorAll(".bakery-card").forEach(card => {
+            card.classList.remove("selected");
+        });
+
+        event.currentTarget.closest(".bakery-card")
+            .classList.add("selected");
+    }
+
+
+    function searchPayments() {
+        const start = document.getElementById("startDate").value;
+        const end = document.getElementById("endDate").value;
+
+        if (!start || !end) {
+            alert("Please select both dates.");
+            return;
+        }
+
+        if (start > end) {
+            alert("Start date cannot be after end date.");
+            return;
+        }
+
+        alert("Date range selected: " + start + " to " + end +
+              ". Connect this search to your Django database.");
+    }
+
+</script>
+
+</body>
+</html>

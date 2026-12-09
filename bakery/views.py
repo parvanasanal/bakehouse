@@ -4,6 +4,12 @@ from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from django.views.decorators.csrf import csrf_exempt
 
+def bakery_dashboard(request):
+    return render(request, 'bakery/bakery_dashboard.html')
+
+def manager_dashboard(request):
+    return render(request, 'bakery/manager_dashboard.html')
+
 def home(request):
      return render(request, 'bakery/home.html', {'error': ''})
 @csrf_exempt
@@ -11,25 +17,39 @@ def signup_view(request):
     if request.method == 'POST':
         u = request.POST.get('username')
         p = request.POST.get('password')
-        User.objects.create_user(username=u, password=p)
+        r = request.POST.get('role')
+
+        user=User.objects.create_user(username=u, password=p)
+        if r == 'manager':
+            user.is_staff = True
+        else:
+            user.is_staff = False
+        user.save()
         return redirect('/login/')
-    return HttpResponse("<h2>Signup</h2><form method='post'>Username: <input name='username'><br>Password: <input type='password' name='password'><br><button>Signup</button></form>")
+    return HttpResponse("<h2>Signup</h2><form method='post'>Username: <input name='username'><br>Password: <input type='password' name='password'><br>Role: <select name='role'><option value='bakery'>Bakery</option><option value='manager'>Manager</option></select><br><button>Signup</button></form>")
 
 @csrf_exempt
 def login_view(request):
     if request.method == 'POST':
         u = request.POST.get('username')
         p = request.POST.get('password')
+
         user = authenticate(request,username=u, password=p)
         if user is not None:
             login(request, user)
-            return redirect('/')
-        else:
-         return render(request,'bakery/login.html',{'error':'wrong username or password'})
-        return render(requst,'bakery/login.html')
+            role = request.POST.get('selectedRole','manager')
+            print("Role received:", role)
+            if role =='manager':
+                return redirect('/manager_dashboard/')
+            elif role == 'bakery':
+                return redirect('/bakery_dashboard/')
+                return render(request,'bakery/login.html',{'error':'wrong username or password'})
+    else:
+         return render(request,'bakery/login.html')
+   
 def logout_view(request):
     logout(request)
-    return redirect('/')
+    return redirect('/login/')
 
 
 
@@ -43,14 +63,3 @@ def all_users(request):
     return HttpResponse(text)
 
 
-def login_view(request):
-    error = ""
-    if request.method == 'POST':
-        u = request.POST.get('username')
-        p = request.POST.get('password')
-        user = authenticate(request, username=u, password=p)
-        if user:
-            login(request, user)
-            return redirect('/')
-        error = "Wrong username or password!"
-    return render(request, 'bakery/login.html', {'error': error})
